@@ -1,0 +1,156 @@
+/* Annonces : illustration locale décorative dans la marge supérieure droite. */
+.annonces-page {
+    position: relative;
+    isolation: isolate;
+}
+
+.annonces-page::before,
+.annonces-page::after {
+    position: absolute;
+    z-index: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.annonces-page::before {
+    top: 5rem;
+    right: clamp(-6rem, -4vw, -1rem);
+    width: clamp(14rem, 24vw, 21rem);
+    aspect-ratio: 1;
+    opacity: .68;
+    background: url("/images/clay/clay-annonces.webp") center / contain no-repeat;
+    mix-blend-mode: multiply;
+    animation: clay-annonces-float 9s ease-in-out infinite alternate;
+}
+
+.annonces-page::after {
+    top: 3.5rem;
+    right: clamp(-8rem, -6vw, -2rem);
+    width: clamp(18rem, 30vw, 26rem);
+    height: clamp(18rem, 30vw, 26rem);
+    background: radial-gradient(circle at 62% 42%, color-mix(in oklch, var(--surface) 18%, transparent), color-mix(in oklch, var(--bg) 66%, transparent) 73%);
+}
+
+.annonces-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Annonces : l'illustration reste volontairement faible en thème sombre. */
+:root[data-theme="dark"] .annonces-page::before {
+    opacity: .28;
+    filter: brightness(.82) contrast(1.1) saturate(.9);
+    mix-blend-mode: normal;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .annonces-page::before {
+        opacity: .28;
+        filter: brightness(.82) contrast(1.1) saturate(.9);
+        mix-blend-mode: normal;
+    }
+}
+
+/* Annonces : composition compacte sans débordement horizontal sur mobile. */
+@media (max-width: 767px) {
+    .annonces-page::before {
+        top: .5rem;
+        right: 0;
+        width: 12rem;
+        opacity: .38;
+    }
+
+    .annonces-page::after {
+        top: 0;
+        right: 0;
+        width: 13rem;
+        height: 13rem;
+    }
+}
+
+/* Annonces : flottement limité au transform pour garder le défilement fluide. */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes clay-annonces-float {
+        from { transform: translateY(-7px) rotate(3deg); }
+        to { transform: translateY(7px) rotate(3deg); }
+    }
+}
+
+/* Annonces : parallaxe progressive lorsque le navigateur peut composer les transforms. */
+@supports ((animation-timeline: scroll()) and (animation-composition: add)) {
+    @media (prefers-reduced-motion: no-preference) {
+        .annonces-page::before {
+            animation: clay-annonces-float 9s ease-in-out infinite alternate, clay-annonces-parallax linear both;
+            animation-timeline: auto, scroll();
+            animation-composition: replace, add;
+        }
+    }
+}
+
+@keyframes clay-annonces-parallax {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1.25rem); }
+}
+
+/* Annonces : préférence utilisateur qui coupe tout mouvement décoratif. */
+@media (prefers-reduced-motion: reduce) {
+    .annonces-page::before { animation: none; }
+}
+
+/* Annonces : grande illustration centrée et cartes en verre pour la laisser respirer. */
+.annonces-page::before {
+    position: fixed;
+    top: 3rem;
+    right: auto;
+    left: 50%;
+    width: min(66rem, 88vw);
+    height: min(66rem, 88vw);
+    opacity: .72;
+    background-position: center;
+    transform: translateX(-50%) rotate(3deg);
+}
+
+.annonces-page::after {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    background: radial-gradient(ellipse at center, color-mix(in oklch, var(--surface) 10%, transparent), color-mix(in oklch, var(--bg) 62%, transparent) 82%);
+}
+
+.annonces-page .annonce-card {
+    background: linear-gradient(135deg, color-mix(in oklch, var(--surface) 76%, transparent), color-mix(in oklch, var(--surface) 64%, transparent));
+    border-color: color-mix(in oklch, var(--surface) 58%, var(--line));
+    -webkit-backdrop-filter: blur(16px) saturate(115%);
+    backdrop-filter: blur(16px) saturate(115%);
+}
+
+/* Annonces : les transforms d'animation préservent le centrage. */
+@keyframes clay-annonces-float {
+    from { transform: translateX(-50%) translateY(-7px) rotate(3deg); }
+    to { transform: translateX(-50%) translateY(7px) rotate(3deg); }
+}
+
+/* Annonces : visibilité renforcée sans éblouissement dans le thème sombre. */
+:root[data-theme="dark"] .annonces-page::before {
+    opacity: .38;
+    filter: brightness(.75) contrast(1.12) saturate(.95);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .annonces-page::before {
+        opacity: .38;
+        filter: brightness(.75) contrast(1.12) saturate(.95);
+    }
+}
+
+/* Annonces : image centrale réduite mais conservée derrière les cartes sur mobile. */
+@media (max-width: 767px) {
+    .annonces-page::before {
+        top: 4rem;
+        left: 50%;
+        width: 24rem;
+        height: 24rem;
+        opacity: .42;
+    }
+}

@@ -1,0 +1,8 @@
+# Racine web de l'hébergement = dossier de l'application (htdocs sur InfinityFree).
+# Ces règles renvoient toutes les requêtes vers public/ et servent les fichiers
+# du disque « public » (/storage/...) sans lien symbolique, impossible sur cet hébergement.
+# Fichier inutile en développement local (php artisan serve ou .../public/).
+RewriteEngine On
+
+RewriteRule ^storage/(.*)$ /storage/app/public/$1 [END]
+RewriteRule (.*) /public/$1 [L]

@@ -1,0 +1,257 @@
+/* ===== Fond : image fixe derrière la page, avec un voile pour garder le texte lisible ===== */
+body {
+    background-color: #12122b;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(rgba(10, 10, 30, 0.65), rgba(10, 10, 30, 0.65)),
+        url('../images/about.jpg') center / cover no-repeat;
+}
+
+/* ===== En-tête FIXE : reste visible pendant tout le défilement ===== */
+.about-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 0;
+    z-index: 100;
+    background: rgba(10, 10, 30, 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.about-brand {
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.about-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.25rem;
+}
+
+.about-nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.about-nav a:hover,
+.about-nav a[aria-current="page"] {
+    border-bottom-color: #fff;
+}
+
+/* ===== Contenu ===== */
+.about-page {
+    max-width: 1000px;
+    padding: 12vh 1rem 8vh;
+    color: #fff;
+}
+
+.about-hero {
+    min-height: 45vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.about-hero h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700;
+}
+
+
+.about-feature h2 {
+    font-size: 1.6rem;
+}
+
+/* Image : dimensionnée par rapport à SA COLONNE, toujours carrée, jamais plus haute que la moitié de l'écran */
+.img {
+    width: 100%;
+    max-width: min(440px, 50vh);
+    aspect-ratio: 1 / 1;
+    margin-inline: auto;
+    border-radius: 2vh;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.86);
+}
+
+.about-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 2vh;
+    object-fit: cover;
+}
+
+.txt {
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 2vh;
+    box-shadow: 0 0 10px rgba(63, 65, 173, 0.559);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+/* ===== Scène fixée : n'existe que si le JavaScript a ajouté .is-pinned ===== */
+.about-scene.is-pinned {
+    position: relative;
+    height: 100vh;
+}
+
+.about-scene.is-pinned .about-feature {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border: 0;
+    padding: 5.5rem 0 1rem;    /* la place de l'en-tête fixe en haut */
+}
+
+.about-cta {
+    padding: 4rem 0 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.about-footer {
+    padding: 2rem 0 1rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+:root { --fond-zoom: 1; }
+
+/* Dans ta règle body::before existante, ajoute cette ligne */
+body::before { transform: scale(var(--fond-zoom)); }
+
+/* Les photos agrandies et décalées restent dans leur cadre */
+.img { overflow: hidden; }
+
+/* Barre de progression : cachée tant que la scène n'est pas active */
+.about-progress { display: none; }
+
+.about-progress {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1rem;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+}
+
+.about-progress span {
+    display: block;
+    height: 100%;
+    background: #f8ba78;
+    border-radius: 2px;
+    transform-origin: left center;
+}
+.about-feature,
+.about-info {
+    padding: 5rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.about-scene.is-pinned .about-slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border: 0;
+    padding: 5.5rem 0 2rem;    /* la place de l'en-tête fixe */
+    pointer-events: none;      /* les écrans empilés ne doivent pas intercepter les clics */
+}
+/* ===== Écrans d'information ===== */
+.about-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.about-info-title {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.about-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.about-item {
+    padding: 1.5rem;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 2vh;
+    box-shadow: 0 0 10px rgba(63, 65, 173, 0.559);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.about-item h3 { font-size: 1.15rem; }
+.about-item p,
+.about-list { font-size: 0.95rem; margin-bottom: 0; }
+
+.about-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    background: #f8ba78;
+    color: #12122b;
+    font-weight: 700;
+}
+
+.about-list { list-style: none; padding: 0; }
+.about-list li { margin-bottom: 0.5rem; }
+.about-list i { color: #f8ba78; margin-right: 0.5rem; }
+
+/* ===== Pastilles de navigation (créées par le JS) ===== */
+.about-dots {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.about-dots i {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: transform 0.3s, background 0.3s;
+}
+
+.about-dots i.on {
+    background: #f8ba78;
+    transform: scale(1.6);
+}
+.about-video {
+    width: 100%;
+    max-width: 960px;
+    border-radius: 2vh;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.86);
+}

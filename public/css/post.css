@@ -1,0 +1,157 @@
+/* Discussion : illustration locale décorative placée hors de la zone de saisie. */
+.annonces-page {
+    position: relative;
+    isolation: isolate;
+}
+
+.annonces-page::before,
+.annonces-page::after {
+    position: absolute;
+    z-index: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.annonces-page::before {
+    top: 17rem;
+    right: clamp(-6rem, -4vw, -1rem);
+    width: clamp(14rem, 24vw, 21rem);
+    aspect-ratio: 1;
+    opacity: .64;
+    background: url("/images/clay/clay-discussion.webp") center / contain no-repeat;
+    mix-blend-mode: multiply;
+    transform: rotate(4deg);
+    animation: clay-discussion-float 10s ease-in-out infinite alternate;
+}
+
+.annonces-page::after {
+    top: 15rem;
+    right: clamp(-8rem, -6vw, -2rem);
+    width: clamp(18rem, 30vw, 26rem);
+    height: clamp(18rem, 30vw, 26rem);
+    background: radial-gradient(circle at 62% 44%, color-mix(in oklch, var(--surface) 18%, transparent), color-mix(in oklch, var(--bg) 66%, transparent) 73%);
+}
+
+.annonces-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Discussion : illustration assombrie et peu opaque dans le thème sombre. */
+:root[data-theme="dark"] .annonces-page::before {
+    opacity: .28;
+    filter: brightness(.82) contrast(1.1) saturate(.9);
+    mix-blend-mode: normal;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .annonces-page::before {
+        opacity: .28;
+        filter: brightness(.82) contrast(1.1) saturate(.9);
+        mix-blend-mode: normal;
+    }
+}
+
+/* Discussion : illustration compacte au-dessus du fil sur petit écran. */
+@media (max-width: 767px) {
+    .annonces-page::before {
+        top: 6rem;
+        right: 0;
+        width: 11rem;
+        opacity: .34;
+    }
+
+    .annonces-page::after {
+        top: 5rem;
+        right: 0;
+        width: 12rem;
+        height: 12rem;
+    }
+}
+
+/* Discussion : flottement lent limité au transform. */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes clay-discussion-float {
+        from { transform: translateY(-8px) rotate(4deg); }
+        to { transform: translateY(8px) rotate(4deg); }
+    }
+}
+
+/* Discussion : parallaxe légère sans toucher aux contrôles interactifs. */
+@supports ((animation-timeline: scroll()) and (animation-composition: add)) {
+    @media (prefers-reduced-motion: no-preference) {
+        .annonces-page::before {
+            animation: clay-discussion-float 10s ease-in-out infinite alternate, clay-discussion-parallax linear both;
+            animation-timeline: auto, scroll();
+            animation-composition: replace, add;
+        }
+    }
+}
+
+@keyframes clay-discussion-parallax {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1.25rem); }
+}
+
+/* Discussion : mouvement décoratif supprimé selon la préférence système. */
+@media (prefers-reduced-motion: reduce) {
+    .annonces-page::before { animation: none; }
+}
+
+/* Discussion : grande illustration centrale, lisible au travers des cartes verre. */
+.annonces-page::before {
+    position: fixed;
+    top: 4rem;
+    right: auto;
+    left: 50%;
+    width: min(66rem, 88vw);
+    height: min(66rem, 88vw);
+    opacity: .68;
+    background-position: center;
+    transform: translateX(-50%) rotate(4deg);
+}
+
+.annonces-page::after {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    background: radial-gradient(ellipse at center, color-mix(in oklch, var(--surface) 10%, transparent), color-mix(in oklch, var(--bg) 62%, transparent) 82%);
+}
+
+.annonces-page .annonce-card {
+    background: linear-gradient(135deg, color-mix(in oklch, var(--surface) 76%, transparent), color-mix(in oklch, var(--surface) 64%, transparent));
+    border-color: color-mix(in oklch, var(--surface) 58%, var(--line));
+    -webkit-backdrop-filter: blur(16px) saturate(115%);
+    backdrop-filter: blur(16px) saturate(115%);
+}
+
+/* Discussion : animation de flottement centrée. */
+@keyframes clay-discussion-float {
+    from { transform: translateX(-50%) translateY(-8px) rotate(4deg); }
+    to { transform: translateX(-50%) translateY(8px) rotate(4deg); }
+}
+
+/* Discussion : illustration plus présente et toujours douce en sombre. */
+:root[data-theme="dark"] .annonces-page::before {
+    opacity: .38;
+    filter: brightness(.75) contrast(1.12) saturate(.95);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .annonces-page::before {
+        opacity: .38;
+        filter: brightness(.75) contrast(1.12) saturate(.95);
+    }
+}
+
+/* Discussion : image centrale compacte derrière le fil sur mobile. */
+@media (max-width: 767px) {
+    .annonces-page::before {
+        top: 5rem;
+        left: 50%;
+        width: 24rem;
+        height: 24rem;
+        opacity: .4;
+    }
+}

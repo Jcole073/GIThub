@@ -1,0 +1,157 @@
+/* Événements : illustration locale décorative dans le coin supérieur gauche. */
+.annonces-page {
+    position: relative;
+    isolation: isolate;
+}
+
+.annonces-page::before,
+.annonces-page::after {
+    position: absolute;
+    z-index: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.annonces-page::before {
+    top: 6rem;
+    left: clamp(-6rem, -4vw, -1rem);
+    width: clamp(14rem, 24vw, 21rem);
+    aspect-ratio: 1;
+    opacity: .66;
+    background: url("/images/clay/clay-evenements.webp") center / contain no-repeat;
+    mix-blend-mode: multiply;
+    transform: rotate(-3deg);
+    animation: clay-evenements-float 8s ease-in-out infinite alternate;
+}
+
+.annonces-page::after {
+    top: 4rem;
+    left: clamp(-8rem, -6vw, -2rem);
+    width: clamp(18rem, 30vw, 26rem);
+    height: clamp(18rem, 30vw, 26rem);
+    background: radial-gradient(circle at 38% 42%, color-mix(in oklch, var(--surface) 18%, transparent), color-mix(in oklch, var(--bg) 66%, transparent) 73%);
+}
+
+.annonces-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Événements : fond blanc fortement estompé pour le thème sombre. */
+:root[data-theme="dark"] .annonces-page::before {
+    opacity: .28;
+    filter: brightness(.82) contrast(1.1) saturate(.9);
+    mix-blend-mode: normal;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .annonces-page::before {
+        opacity: .28;
+        filter: brightness(.82) contrast(1.1) saturate(.9);
+        mix-blend-mode: normal;
+    }
+}
+
+/* Événements : version mobile réduite et contenue dans le haut de page. */
+@media (max-width: 767px) {
+    .annonces-page::before {
+        top: .5rem;
+        left: 0;
+        width: 12rem;
+        opacity: .36;
+    }
+
+    .annonces-page::after {
+        top: 0;
+        left: 0;
+        width: 13rem;
+        height: 13rem;
+    }
+}
+
+/* Événements : flottement doux limité au transform. */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes clay-evenements-float {
+        from { transform: translateY(-7px) rotate(-3deg); }
+        to { transform: translateY(7px) rotate(-3deg); }
+    }
+}
+
+/* Événements : parallaxe légère avec repli automatique hors navigateurs compatibles. */
+@supports ((animation-timeline: scroll()) and (animation-composition: add)) {
+    @media (prefers-reduced-motion: no-preference) {
+        .annonces-page::before {
+            animation: clay-evenements-float 8s ease-in-out infinite alternate, clay-evenements-parallax linear both;
+            animation-timeline: auto, scroll();
+            animation-composition: replace, add;
+        }
+    }
+}
+
+@keyframes clay-evenements-parallax {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1.25rem); }
+}
+
+/* Événements : aucun mouvement quand l'utilisateur le demande. */
+@media (prefers-reduced-motion: reduce) {
+    .annonces-page::before { animation: none; }
+}
+
+/* Événements : grande illustration centrée avec des cartes semi-transparentes. */
+.annonces-page::before {
+    position: fixed;
+    top: 3rem;
+    right: auto;
+    left: 50%;
+    width: min(66rem, 88vw);
+    height: min(66rem, 88vw);
+    opacity: .7;
+    background-position: center;
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+.annonces-page::after {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    background: radial-gradient(ellipse at center, color-mix(in oklch, var(--surface) 10%, transparent), color-mix(in oklch, var(--bg) 62%, transparent) 82%);
+}
+
+.annonces-page .annonce-card {
+    background: linear-gradient(135deg, color-mix(in oklch, var(--surface) 76%, transparent), color-mix(in oklch, var(--surface) 64%, transparent));
+    border-color: color-mix(in oklch, var(--surface) 58%, var(--line));
+    -webkit-backdrop-filter: blur(16px) saturate(115%);
+    backdrop-filter: blur(16px) saturate(115%);
+}
+
+/* Événements : le flottement garde l'illustration centrée. */
+@keyframes clay-evenements-float {
+    from { transform: translateX(-50%) translateY(-7px) rotate(-3deg); }
+    to { transform: translateX(-50%) translateY(7px) rotate(-3deg); }
+}
+
+/* Événements : contraste renforcé du visuel en thème sombre. */
+:root[data-theme="dark"] .annonces-page::before {
+    opacity: .38;
+    filter: brightness(.75) contrast(1.12) saturate(.95);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .annonces-page::before {
+        opacity: .38;
+        filter: brightness(.75) contrast(1.12) saturate(.95);
+    }
+}
+
+/* Événements : centre conservé avec une image adaptée aux écrans étroits. */
+@media (max-width: 767px) {
+    .annonces-page::before {
+        top: 4rem;
+        left: 50%;
+        width: 24rem;
+        height: 24rem;
+        opacity: .4;
+    }
+}

@@ -1,0 +1,158 @@
+/* Notes : illustration locale décorative dans la marge basse droite du relevé. */
+.annonces-page {
+    position: relative;
+    isolation: isolate;
+}
+
+.annonces-page::before,
+.annonces-page::after {
+    position: absolute;
+    z-index: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.annonces-page::before {
+    right: clamp(-6rem, -4vw, -1rem);
+    bottom: 1rem;
+    width: clamp(14rem, 24vw, 21rem);
+    aspect-ratio: 1;
+    opacity: .64;
+    background: url("/images/clay/clay-notes.webp") center / contain no-repeat;
+    mix-blend-mode: multiply;
+    transform: rotate(-3deg);
+    animation: clay-notes-float 9s ease-in-out infinite alternate;
+}
+
+.annonces-page::after {
+    right: clamp(-8rem, -6vw, -2rem);
+    bottom: 0;
+    width: clamp(18rem, 30vw, 26rem);
+    height: clamp(18rem, 30vw, 26rem);
+    background: radial-gradient(circle at 63% 60%, color-mix(in oklch, var(--surface) 18%, transparent), color-mix(in oklch, var(--bg) 66%, transparent) 73%);
+}
+
+.annonces-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Notes : fond blanc de l'illustration presque masqué en thème sombre. */
+:root[data-theme="dark"] .annonces-page::before {
+    opacity: .28;
+    filter: brightness(.82) contrast(1.1) saturate(.9);
+    mix-blend-mode: normal;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .annonces-page::before {
+        opacity: .28;
+        filter: brightness(.82) contrast(1.1) saturate(.9);
+        mix-blend-mode: normal;
+    }
+}
+
+/* Notes : vignette plus petite et contenue sur les écrans étroits. */
+@media (max-width: 767px) {
+    .annonces-page::before {
+        right: 0;
+        bottom: .5rem;
+        width: 11rem;
+        opacity: .34;
+    }
+
+    .annonces-page::after {
+        right: 0;
+        bottom: 0;
+        width: 12rem;
+        height: 12rem;
+    }
+}
+
+/* Notes : flottement doux limité au transform. */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes clay-notes-float {
+        from { transform: translateY(-7px) rotate(-3deg); }
+        to { transform: translateY(7px) rotate(-3deg); }
+    }
+}
+
+/* Notes : parallaxe légère disponible en amélioration progressive. */
+@supports ((animation-timeline: scroll()) and (animation-composition: add)) {
+    @media (prefers-reduced-motion: no-preference) {
+        .annonces-page::before {
+            animation: clay-notes-float 9s ease-in-out infinite alternate, clay-notes-parallax linear both;
+            animation-timeline: auto, scroll();
+            animation-composition: replace, add;
+        }
+    }
+}
+
+@keyframes clay-notes-parallax {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1.25rem); }
+}
+
+/* Notes : respect de la préférence de réduction des animations. */
+@media (prefers-reduced-motion: reduce) {
+    .annonces-page::before { animation: none; }
+}
+
+/* Notes : grande illustration centrée et cartes verre pour garder le relevé lisible. */
+.annonces-page::before {
+    position: fixed;
+    top: 3rem;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    width: min(66rem, 88vw);
+    height: min(66rem, 88vw);
+    opacity: .68;
+    background-position: center;
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+.annonces-page::after {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    background: radial-gradient(ellipse at center, color-mix(in oklch, var(--surface) 10%, transparent), color-mix(in oklch, var(--bg) 62%, transparent) 82%);
+}
+
+.annonces-page .annonce-card {
+    background: linear-gradient(135deg, color-mix(in oklch, var(--surface) 76%, transparent), color-mix(in oklch, var(--surface) 64%, transparent));
+    border-color: color-mix(in oklch, var(--surface) 58%, var(--line));
+    -webkit-backdrop-filter: blur(16px) saturate(115%);
+    backdrop-filter: blur(16px) saturate(115%);
+}
+
+/* Notes : le flottement conserve la composition centrée. */
+@keyframes clay-notes-float {
+    from { transform: translateX(-50%) translateY(-7px) rotate(-3deg); }
+    to { transform: translateX(-50%) translateY(7px) rotate(-3deg); }
+}
+
+/* Notes : illustration visible mais contenue en thème sombre. */
+:root[data-theme="dark"] .annonces-page::before {
+    opacity: .38;
+    filter: brightness(.75) contrast(1.12) saturate(.95);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .annonces-page::before {
+        opacity: .38;
+        filter: brightness(.75) contrast(1.12) saturate(.95);
+    }
+}
+
+/* Notes : illustration centrale adaptée aux téléphones. */
+@media (max-width: 767px) {
+    .annonces-page::before {
+        top: 4rem;
+        left: 50%;
+        width: 24rem;
+        height: 24rem;
+        opacity: .4;
+    }
+}

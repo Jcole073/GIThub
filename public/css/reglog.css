@@ -1,0 +1,229 @@
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 5vh 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: #f0f0f0 url('../images/background.jpg') center / cover no-repeat fixed;
+}
+
+/* Authentification : illustration locale décorative, derrière le titre et le formulaire. */
+body::before,
+body::after {
+    position: fixed;
+    z-index: 0;
+    content: "";
+    pointer-events: none;
+}
+
+body::before {
+    top: 8vh;
+    right: clamp(1rem, 7vw, 9rem);
+    width: clamp(13rem, 25vw, 22rem);
+    aspect-ratio: 1;
+    opacity: .65;
+    background: url("/images/clay/clay-reseau.webp") center / contain no-repeat;
+    mix-blend-mode: multiply;
+    animation: clay-reseau-float 9s ease-in-out infinite alternate;
+}
+
+body::after {
+    top: 3vh;
+    right: clamp(-2rem, 2vw, 3rem);
+    width: clamp(20rem, 34vw, 30rem);
+    height: clamp(20rem, 34vw, 30rem);
+    background: radial-gradient(circle at 58% 40%, rgba(255, 255, 255, .16), rgba(240, 240, 240, .5) 72%);
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Authentification : le motif blanc devient discret lorsque le système est en sombre. */
+@media (prefers-color-scheme: dark) {
+    body::before {
+        opacity: .28;
+        filter: brightness(.82) contrast(1.1) saturate(.9);
+        mix-blend-mode: normal;
+    }
+}
+
+.top {
+    font-family: cursive;
+    font-size: 3rem;
+    color: #5950aa;
+    margin-bottom: 1.5rem;
+}
+
+/* La carte : bord défini + ombre douce. Classe .auth-card (et non "form" tout court) */
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    background-color: rgba(255, 255, 255, 0.88);   /* plus opaque : le texte reste lisible */
+    border: 1px solid rgba(89, 80, 170, 0.18);     /* le contour net de la carte */
+    border-radius: 28px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 1px 2px rgba(60, 40, 20, 0.06),
+        0 8px 16px -4px rgba(60, 40, 20, 0.08),
+        0 24px 48px -12px rgba(248, 186, 120, 0.35);
+}
+
+.auth-card label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: cursive;
+    color: #5950aa;
+}
+
+/* .auth-card .form-control (2 classes) bat .form-control de Bootstrap (1 classe) :
+   c'est ce qui rend enfin tes styles visibles */
+.auth-card .form-control {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    background-color: rgba(252, 240, 222, 0.8);
+}
+
+.auth-card .form-control:focus {
+    border-color: #5950aa;
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(89, 80, 170, 0.2);
+}
+
+/* Sans cette règle, ma bordure grise écraserait la bordure rouge d'erreur de Bootstrap */
+.auth-card .form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.btn-gith {
+    background-color: #5950aa;
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.btn-gith:hover,
+.btn-gith:focus {
+    background-color: #4a4294;
+    color: #fff;
+}
+
+.auth-card a {
+    color: #5950aa;
+}
+
+/* Authentification : flottement limité au transform pour préserver la fluidité. */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes clay-reseau-float {
+        from { transform: translateY(-8px) rotate(3deg); }
+        to { transform: translateY(8px) rotate(3deg); }
+    }
+}
+
+/* Authentification : parallaxe légère sans toucher aux champs et boutons. */
+@supports ((animation-timeline: scroll()) and (animation-composition: add)) {
+    @media (prefers-reduced-motion: no-preference) {
+        body::before {
+            animation: clay-reseau-float 9s ease-in-out infinite alternate, clay-reseau-parallax linear both;
+            animation-timeline: auto, scroll();
+            animation-composition: replace, add;
+        }
+    }
+}
+
+@keyframes clay-reseau-parallax {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1rem); }
+}
+
+/* Authentification : vignette plus petite et sans dépassement sur mobile. */
+@media (max-width: 767px) {
+    body { overflow-x: clip; }
+
+    body::before {
+        top: 1rem;
+        right: .5rem;
+        width: 12rem;
+        opacity: .36;
+    }
+
+    body::after {
+        top: 0;
+        right: 0;
+        width: 13rem;
+        height: 13rem;
+    }
+}
+
+/* Authentification : aucun mouvement décoratif si l'utilisateur le réduit. */
+@media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; }
+}
+
+/* Authentification : grande illustration centrée derrière une carte semi-transparente. */
+body::before {
+    top: 8vh;
+    right: auto;
+    left: 50%;
+    width: min(58rem, 86vw);
+    height: min(58rem, 86vw);
+    opacity: .68;
+    background-position: center;
+    transform: translateX(-50%) rotate(3deg);
+}
+
+body::after {
+    inset: 0;
+    width: auto;
+    height: auto;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, .12), rgba(240, 240, 240, .52) 82%);
+}
+
+.auth-card {
+    background-color: rgba(255, 255, 255, .72);
+}
+
+/* Authentification : centrage conservé pendant le flottement. */
+@keyframes clay-reseau-float {
+    from { transform: translateX(-50%) translateY(-8px) rotate(3deg); }
+    to { transform: translateX(-50%) translateY(8px) rotate(3deg); }
+}
+
+/* Authentification : visuel renforcé sans fond blanc agressif en sombre. */
+@media (prefers-color-scheme: dark) {
+    body::before {
+        opacity: .38;
+        filter: brightness(.75) contrast(1.12) saturate(.95);
+    }
+
+    .auth-card {
+        background-color: rgba(23, 27, 66, .76);
+    }
+}
+
+/* Authentification : composition centrée et proportionnée sur mobile. */
+@media (max-width: 767px) {
+    body::before {
+        top: 5rem;
+        left: 50%;
+        width: 24rem;
+        height: 24rem;
+        opacity: .42;
+    }
+}
+
+@media (max-width: 576px) {
+    .top { font-size: 2.2rem; }
+    .auth-card { padding: 1.75rem 1.25rem; border-radius: 22px; }
+}
