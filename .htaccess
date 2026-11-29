@@ -5,4 +5,6 @@
 RewriteEngine On
 
 RewriteRule ^storage/(.*)$ /storage/app/public/$1 [END]
+# Evite de reecrire une requete deja destinee a public/ (sinon /public/public/...).
+RewriteCond %{REQUEST_URI} !^/public/
 RewriteRule (.*) /public/$1 [L]

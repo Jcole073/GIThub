@@ -26,7 +26,7 @@ Le projet n'utilise ni scheduler ni file d'attente en arrière-plan : ces deux l
 
 ## 2. Ce qui a été préparé en local
 
-1. **`deploy-infinityfree/`** (~75 Mo, 10 400 fichiers) : copie prête à téléverser.
+1. **`deploy-infinityfree/`** (~70 Mo, 8 100 fichiers) : copie prête à téléverser.
    - `vendor/` en version production (`composer install --no-dev`), sans PHPUnit, Pint, Faker…
    - autoloader **non optimisé** : l'autoloader optimisé produit
      `vendor/composer/autoload_classmap.php` (1,11 Mo), au-dessus de la limite de 1 Mo
@@ -133,8 +133,17 @@ L'hébergement gratuit ne fournit ni `mail()` ni boîte mail : sans SMTP externe
 vérification d'adresse et le formulaire de contact ne partent pas (ils finiraient dans
 `storage/logs/laravel.log`).
 
+**État actuel du paquet : `MAIL_MAILER=log`**, en attendant un vrai SMTP. Conséquence directe :
+les modèles `Annonce`, `Note`, etc. sont protégés par le middleware `verified`, donc **un
+nouvel inscrit ne peut pas utiliser le site** (son adresse reste non vérifiée, le lien lui est
+seulement écrit dans le log). Deux façons de débloquer :
+
+- brancher un SMTP (§ ci-dessous), ou
+- vérifier les comptes à la main dans phpMyAdmin :
+  `UPDATE users SET email_verified_at = NOW() WHERE email = '...';`
+
 Créer un compte SMTP gratuit (Brevo : 300 mails/jour, ou un mot de passe d'application Gmail)
-puis compléter :
+puis compléter et **remettre `MAIL_MAILER=smtp`** :
 
 ```dotenv
 MAIL_MAILER=smtp
